@@ -1,0 +1,19 @@
+.pylibs/
+.tmp/
+发布/
+__pycache__/
+*.pyc
+
+# 仓库里只留关键截图；其它测试截图会由 tests 重新生成
+screenshots/*
+!screenshots/landing-with-import.png
+!screenshots/sample-paper-full.png
+!screenshots/sample-night-full.png
+!screenshots/flow-report-full.png
+!screenshots/import-modal-desktop.png
+!screenshots/import-bili-text-result.png
+!screenshots/import-bili-ocr-result.png
+!screenshots/stats-fixed-1440.png
+!screenshots/stats-fixed-390.png
+!screenshots/import-modal-mobile.png
+!screenshots/import-mobile-result.png

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>年度特刊 · 把这一年装订成一册</title>
+<meta name="description" content="回答几个问题，或贴一段写过的文字，生成一份只属于你的年度特刊网页。可导出 1080 长图与单文件 HTML。不登录、不上传，数据只在你的浏览器里。">
+<meta name="theme-color" content="#EBE3D3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C2392B'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' font-family='serif' font-weight='700' fill='%23F6F0E4'%3E%E5%B9%B4%3C/text%3E%3C/svg%3E">
+<style>/*__APP_CSS__*/</style>
+<style id="report-css">/*__REPORT_CSS__*/</style>
+</head>
+<body>
+
+<!-- ============================ 落地页 ============================ -->
+<div id="view-landing" class="view">
+  <header class="site-head">
+    <div class="brand"><b>年度特刊</b><span>ANNUAL ISSUE</span></div>
+    <nav class="site-nav">
+      <button class="link-btn" id="nav-start" type="button">开始制作</button>
+      <button class="link-btn" id="nav-sample" type="button">看样刊</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ANNUAL ISSUE · <span id="hero-year">2026</span></p>
+        <h1>把你的这一年，<br>装订成一册。</h1>
+        <p class="hero-sub">回答几个问题，或贴一段你写过的文字。几分钟，生成一份只属于你的<em>年度特刊</em>网页——能滑着读，也能一键变成发得出去的长图。</p>
+        <div class="hero-cta">
+          <button class="btn btn-ink" id="cta-start" type="button"><span id="cta-start-label">开始制作</span> <span aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost" id="cta-sample" type="button">先看一份样刊</button>
+        </div>
+        <p class="hero-import">
+          <span>已经有年报了？</span>
+          <button type="button" class="text-btn" data-open-import="bilibili">导入 B站年度报告</button>
+          <span class="hero-import-sep">·</span>
+          <button type="button" class="text-btn" data-open-import="netease">导入网易云年度报告</button>
+        </p>
+        <p class="hero-note">不登录 · 不上传 · 数据只存在你的浏览器里</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="landing-mini-wrap"><div id="landing-mini" class="report theme-paper landing-mini"></div></div>
+        <span class="landing-tag">— 样刊封面 —</span>
+      </div>
+    </section>
+
+    <section class="landing-quote">
+      <p>“这一年，你不是没有故事，<br>只是还没装订。”</p>
+      <small>年度特刊 · 给想留下点什么的人</small>
+    </section>
+
+    <section class="features">
+      <article>
+        <span class="f-no">01</span>
+        <h3>填几个问题</h3>
+        <p>七章轻问卷，每章只问一点点。不想打字？贴一段今年写过的文字，本地帮你找金句、数字和关键词。</p>
+      </article>
+      <article>
+        <span class="f-no">02</span>
+        <h3>一键成刊</h3>
+        <p>数字、高光、关键词、照片自动排成一本《年度特刊》。封面、目录、章节、封底，一样不少。</p>
+      </article>
+      <article>
+        <span class="f-no">03</span>
+        <h3>带走它</h3>
+        <p>导出 1080 宽长图发朋友圈；下载单文件 HTML，发给朋友双击就能看。数据不出你的浏览器。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>年度特刊 · v1.2</span>
+    <span>纯本地生成 · 不登录 · 不上传</span>
+  </footer>
+</div>
+
+<!-- ============================ 问卷编辑 ============================ -->
+<div id="view-editor" class="view" hidden>
+  <header class="editor-head">
+    <button class="brand brand-btn" id="editor-home" type="button"><b>年度特刊</b><span>ANNUAL ISSUE</span></button>
+    <div class="editor-tools">
+      <button class="chip-btn" id="btn-text-assist" type="button">贴文字找素材</button>
+      <span class="save-state" id="save-state">草稿自动保存</span>
+      <button class="link-btn" id="btn-reset" type="button" title="清空当前草稿，重新开始">清空</button>
+    </div>
+  </header>
+
+  <main class="editor-main">
+    <div class="editor-form">
+      <div class="import-bar">
+        <span class="import-bar-label">有现成年报？</span>
+        <button type="button" class="chip-btn chip-sm" data-open-import="bilibili">导入 B站年报</button>
+        <button type="button" class="chip-btn chip-sm" data-open-import="netease">导入网易云年报</button>
+      </div>
+      <div class="stepper" id="stepper" aria-label="章节"></div>
+      <div class="step-panel" id="step-panel"></div>
+      <div class="step-nav">
+        <button class="btn btn-ghost" id="btn-prev" type="button">← 上一章</button>
+        <span class="step-count" id="step-count"></span>
+        <button class="btn btn-ink" id="btn-next" type="button">下一章 →</button>
+      </div>
+    </div>
+    <aside class="editor-aside">
+      <div class="aside-label"><span>封面预览</span><span>实时</span></div>
+      <div class="preview-card report theme-paper" id="cover-preview" aria-label="封面预览"></div>
+      <p class="aside-tip">草稿只保存在这个浏览器里。<br>关掉页面再回来，它还在。</p>
+    </aside>
+  </main>
+</div>
+
+<!-- ============================ 报告 ============================ -->
+<div id="view-report" class="view" hidden>
+  <div class="report-scroll">
+    <div id="report" class="report theme-paper"></div>
+  </div>
+
+  <div class="report-toolbar" id="report-toolbar" role="toolbar" aria-label="导出与分享">
+    <div class="tb-left">
+      <button class="tb-btn" id="tb-edit" type="button">← 重新编辑</button>
+      <div class="theme-switch" id="theme-switch" role="group" aria-label="主题">
+        <button type="button" data-theme="paper" class="on">纸刊</button>
+        <button type="button" data-theme="night">夜航</button>
+      </div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn" id="tb-copy" type="button">复制分享文案</button>
+      <button class="tb-btn" id="tb-html" type="button">下载 HTML</button>
+      <button class="tb-btn tb-primary" id="tb-png" type="button">导出长图</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 全局 ============================ -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="text-modal" hidden>
+  <div class="modal-back" id="modal-back"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="text-modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="关闭">×</button>
+    <h2 id="text-modal-title">贴一段今年写过的文字</h2>
+    <p>日记、总结、朋友圈、随便写的一段都行。素材只在本机拎出来，不会上传。拎不到满意的也没关系，关掉它，问卷照样填。</p>
+    <textarea id="text-input" rows="7" placeholder="2026 年，我……" spellcheck="false"></textarea>
+    <div class="modal-actions"><button class="btn btn-ink" id="text-analyze" type="button">帮我找找素材</button></div>
+    <p class="modal-footnote">本地规则提炼，不调用 AI；结果请自己过一眼再挑。</p>
+    <div id="text-result" aria-live="polite"></div>
+  </div>
+</div>
+
+<div id="import-modal" hidden>
+  <div class="modal-back" id="import-back"></div>
+  <div class="modal import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
+    <button class="modal-close" id="import-close" type="button" aria-label="关闭">×</button>
+    <h2 id="import-title">导入年报素材</h2>
+    <p>把 B站 / 网易云年度报告的截图或文字丢进来，本地拎出「年度数字、关键词、年度最爱、金句」。只在本机处理，不上传。</p>
+    <div class="import-tabs" id="import-tabs" role="tablist" aria-label="年报来源">
+      <button type="button" data-src="bilibili" class="on">B站年度报告</button>
+      <button type="button" data-src="netease">网易云年度报告</button>
+    </div>
+    <div class="import-grid">
+      <div class="import-col">
+        <h3 class="import-h3">① 丢截图</h3>
+        <label class="import-drop" id="import-drop" for="import-files">
+          <span class="import-drop-main">＋ 选择截图，或拖到这里</span>
+          <small>最多 6 张 · 可一次选多张</small>
+          <input type="file" id="import-files" accept="image/*" multiple hidden>
+        </label>
+        <div id="import-thumbs" class="import-thumbs"></div>
+      </div>
+      <div class="import-col">
+        <h3 class="import-h3">② 或者贴文字</h3>
+        <textarea id="import-text" rows="7" spellcheck="false" placeholder="把年报页面上能复制的文字贴进来。"></textarea>
+      </div>
+    </div>
+    <div class="import-actions">
+      <button class="btn btn-ink" id="import-run" type="button">提取素材</button>
+      <button class="btn btn-ghost" id="import-apply-all" type="button" hidden>全部填入草稿</button>
+    </div>
+    <p class="modal-footnote" id="import-hint">截图识别已经内嵌在这个文件里，直接在本机浏览器跑、不联网。</p>
+    <div id="import-result" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>/*__VENDOR__*/</script>
+<script>/*__TESSERACT_JS__*/</script>
+<script>/*__OCR_ASSETS__*/</script>
+<script>/*__REPORT_JS__*/</script>
+<script>/*__APP_JS__*/</script>
+</body>
+</html>
