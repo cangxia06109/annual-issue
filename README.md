@@ -44,7 +44,7 @@
 
 ## Android 版（APK）
 
-- 文件：**年度特刊-v1.2.apk**（约 5.7 MB；minSdk 21 / target 34，包名 `com.cangxia.annualissue`，桌面图标红底「年」）
+- 文件：[年度特刊-v1.2.apk](年度特刊-v1.2.apk)（约 5.7 MB；minSdk 21 / target 34，包名 `com.cangxia.annualissue`，桌面图标红底「年」）
 - 安装：把 APK 发到安卓手机点开安装（第一次要允许「安装未知来源应用」）。
 - 界面和网页版同一份 index.html（WebView 壳在本机拦截 `https://appassets.local/index.html`，从 APK 的 assets 里读；页面不发起外部网络请求。manifest 声明 INTERNET 只是 WebView 加载拦截页所需）。
 - 导出长图 / 下载 HTML：存到手机的 **下载/年度特刊/**（Android 10+ 走 MediaStore，不需要存储权限）；Android 9 及以下落在应用专属目录。
