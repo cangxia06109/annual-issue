@@ -30,8 +30,192 @@
     { id: 'letter', label: '写给明年' }
   ];
 
-  const FAV_CATS = ['书', '电影', '剧集', '歌', '专辑', '歌手', '播客', '地方', '食物', '人', 'UP主', '视频', '分区', '游戏', '其他'];
+  const FAV_CATS = ['书', '电影', '剧集', '综艺', '动漫', '歌', '专辑', '歌手', '播客', '地方', '食物', '人', 'UP主', '博主', '视频', '分区', '游戏', '角色', '台词', 'APP', '味道', '习惯', '其他'];
   const KW_PLACEHOLDERS = ['比如「重启」', '比如「试错」', '比如「出发」'];
+
+  /* ------------------------------------------------------------------
+     懒人灵感库（点一下直接填）：封面语 / 关键词 / 数字标签 / 高光 / 图注 / 信
+     ------------------------------------------------------------------ */
+  const PRESETS = {
+    motto: [
+      '这一年，辛苦了。',
+      '把日子过成一本可以翻回去的杂志。',
+      '慢慢来，比较快。',
+      '一半崩溃，一半自愈。',
+      '有在好好生活。',
+      '走过弯路，也算看过风景。',
+      '允许一切发生。',
+      '没成为想成为的人，也没停在原地。',
+      '日子普通，但我认真过了。',
+      '想记住的，不止这些。',
+      '把遗憾留在这一页，翻过去。',
+      '原来我已经走了这么远。',
+      '哭过笑过，都算数。',
+      '明年，请多关照。',
+      '谢谢自己，没有放弃。',
+      '我用我的方式，过完了这一年。',
+      '一边失去，一边拥有。',
+      '有些答案，还在路上。',
+      '先活着，再活好。',
+      '这一年，我学会了和自己和解。',
+      '把鸡毛蒜皮，过成风和日丽。',
+      '不赶路，感受路。',
+      '明年也要好好吃饭。',
+      '山高路远，我们明年见。',
+      '这一年，我把自己重新养了一遍。',
+      '没有白走的路，每一步都算数。'
+    ],
+    wordGroups: [
+      { name: '状态', words: ['重启', '自洽', '松弛', '清醒', '迷茫', '内耗', '摆烂', '失眠', '焦虑', '沉淀', '扎根', '蜕变', '孤独', '平淡', '动荡', '躺平', '回血', '蓄力', '翻篇', '笨拙', '倔强', '普通', '热闹', '安静'] },
+      { name: '行动', words: ['出发', '奔跑', '死磕', '试错', '上岸', '早起', '熬夜', '读书', '健身', '掉秤', '比赛', '实习', '旅行', '看海', '听歌', '断舍离', '攒钱', '做饭', '考研', '毕业', '找工作', '写日记', '发呆', '看电影'] },
+      { name: '心情', words: ['热烈', '勇敢', '遗憾', '不甘', '释怀', '和解', '感动', '知足', '自由', '喜欢', '想念', '期待', '失落', '庆幸', '心动', '温柔', '争气', '骄傲', '委屈', '平静', '雀跃', '温热', '舍不得', '慢慢来'] },
+      { name: '盼头', words: ['会好的', '再试试', '来得及', '往前走', '别回头', '没关系', '小满', '上坡路', '等风来', '慢慢变好', '明年见', '再来一次', '更好一点', '平安', '顺遂', '暴富', '开心', '暴瘦', '多见一面', '睡个好觉'] }
+    ],
+    numbers: [
+      { label: '读完的书', unit: '本' },
+      { label: '看过的电影', unit: '部' },
+      { label: '追完的剧', unit: '部' },
+      { label: '听过的歌', unit: '首' },
+      { label: '跑过的路', unit: '公里' },
+      { label: '熬过的夜', unit: '次' },
+      { label: '早起的日子', unit: '天' },
+      { label: '去过的城市', unit: '座' },
+      { label: '参加的比赛', unit: '次' },
+      { label: '喝掉的奶茶', unit: '杯' },
+      { label: '掉下来的体重', unit: 'kg' },
+      { label: '新学会的技能', unit: '个' },
+      { label: '发过的朋友圈', unit: '条' },
+      { label: '崩溃的瞬间', unit: '次' },
+      { label: '大笑的时刻', unit: '次' },
+      { label: '看过的日出', unit: '次' },
+      { label: '见到的朋友', unit: '位' },
+      { label: '攒下的钱', unit: '元' },
+      { label: '打完的游戏', unit: '款' },
+      { label: '睡过的懒觉', unit: '个' },
+      { label: '一个人吃的饭', unit: '顿' },
+      { label: '拍下的照片', unit: '张' },
+      { label: '收藏的歌单', unit: '个' },
+      { label: '写下的字', unit: '篇' },
+      { label: '错过的末班车', unit: '次' },
+      { label: '自己做的饭', unit: '顿' }
+    ],
+    moments: [
+      '第一次一个人去了很远的地方',
+      '和重要的人见了面',
+      '看到了今年最好看的晚霞',
+      '终于把一件事坚持到了最后',
+      '拿到了一个等了很久的结果',
+      '比赛那天，我没有临阵脱逃',
+      '第一次靠自己做成了一个东西',
+      '在很普通的一天里，被小事治愈了',
+      '把拖了很久的事终于做完了',
+      '在台上讲完了那几分钟',
+      '学会了一项新技能',
+      '和好朋友吃了一顿很长的饭',
+      '在陌生的城市走了一整天',
+      '回家吃到了妈妈做的饭',
+      '收到了一份意外的礼物',
+      '把想说的话终于说出了口',
+      '投出了那份准备很久的简历',
+      '大哭了一场，然后继续往前走',
+      '在图书馆从早待到晚',
+      '给自己买了一束花',
+      '第一次自己做了顿饭',
+      '站在山顶看了一次日出',
+      '和朋友们拍了一张合照',
+      '把房间彻底收拾了一遍',
+      '坚持了一整月的早睡',
+      '考试结束走出考场的那一刻',
+      '面试终于通过了',
+      '第一笔工资到账'
+    ],
+    momentNotes: [
+      '当时只道是寻常，后来才发现是这一年最好的日子。',
+      '那一刻，觉得之前熬过的夜都值了。',
+      '风很轻，心里很满。',
+      '我现在想起来，还是会笑。',
+      '原来我也可以做到。',
+      '没有很盛大，但我记了很久。',
+      '如果今年有重播键，我想停在这一天。',
+      '那天什么都没发生，但什么都刚刚好。',
+      '原来一个人也可以走那么远。',
+      '眼泪没白流，路也没白走。',
+      '直到现在，我仍然会想起那个瞬间。',
+      '这是我想带回下一年的东西。',
+      '被记住的从来不是大事，是那一刻的感觉。',
+      '我终于和自己说了一声没关系。',
+      '很高兴那天的我没有退缩。',
+      '这就是我今年最想收藏的一张照片。'
+    ],
+    favNotes: [
+      '读了两次，第二次才读懂自己。',
+      '后劲很大，缓了好几天。',
+      '每次听都会想起那个夏天。',
+      '不开心的时候，它会接住我。',
+      '看完想立刻推荐给朋友。',
+      '今年最治愈我的一部。',
+      '没什么理由，就是喜欢。',
+      '一句话：值。',
+      '很普通，但刚好对了我的胃口。',
+      '去了很多次，还是想再去。'
+    ],
+    captions: [
+      '那天的风很轻',
+      '随手拍到的好天气',
+      '和你们在一起',
+      '这一年，我来过这里',
+      '舍不得删的一张',
+      '普通的一天，也很好',
+      '晚霞替我收了尾',
+      '第一次……',
+      '拍了又拍，还是这张',
+      '看着就想起当时',
+      '生活给我的小彩蛋',
+      '在路上',
+      '值得被记住的画面',
+      '把这一年定格在这里'
+    ],
+    letterHeads: ['明年的我：', '见字如面。', '展信佳。', '写给明年的你：'],
+    letterBodies: [
+      '今年你辛苦了。',
+      '有些事没做成，不代表你没有努力。',
+      '能撑过那些难熬的日子，你已经很厉害了。',
+      '请继续对自己好一点，别总把委屈往肚子里咽。',
+      '慢慢来，你不需要赶在谁前面。',
+      '我希望你还保有那点笨拙的热烈。',
+      '没关系的，偶尔停下来也可以。',
+      '别为了不值得的人和事，反复惩罚自己。',
+      '今年走过的弯路，都会变成明年的底气。',
+      '你已经比去年那个自己，多走了很远。',
+      '难过的时候，记得看看这一页。',
+      '谢谢你，又一次把自己从泥里拉了出来。',
+      '如果累了，就休息，不用一直坚强。',
+      '希望明年的你，比现在更松弛一点、更勇敢一点。',
+      '别急，你想要的，正在路上。',
+      '不知道你实现愿望了没有，但我始终相信你。',
+      '无论今年过得怎么样，你都值得被爱。',
+      '把想做的事一件件做完，把想见的人一个个去见。',
+      '请把身体和心情，放在第一位。',
+      '有在好好生活，就已经足够了。',
+      '就算没有变好也没关系，还活着就很好。',
+      '别怕走错路，别怕重新开始。'
+    ],
+    letterEnds: [
+      '明年见。',
+      '祝你平安、自由、快乐。',
+      '新的一年，多爱自己一点。',
+      '慢慢走，不着急。',
+      '路上见。',
+      '一切都会好起来的。',
+      '希望下一次翻开这一页时，我们可以笑着说：你看，我真的做到了。',
+      '新年快乐。',
+      '照自己的节奏来。',
+      '好好吃饭，好好睡觉。'
+    ]
+  };
+  const PRESET_WORDS = [];
+  PRESETS.wordGroups.forEach((g) => { g.words.forEach((w) => { PRESET_WORDS.push(w); }); });
+  const PRESET_LETTER_LINES = PRESETS.letterHeads.concat(PRESETS.letterBodies, PRESETS.letterEnds);
 
   const state = {
     view: 'landing',
@@ -255,6 +439,17 @@
     return cats.map((c) => '<option value="' + esc(c) + '"' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
   }
 
+  function chipHTML(kind, i, text, cls, unit) {
+    return '<button type="button" class="pchip' + (cls ? ' ' + cls : '') + '" data-preset="' + kind + '" data-i="' + i + '">' +
+      esc(text) + (unit ? ' <i>' + esc(unit) + '</i>' : '') + '</button>';
+  }
+
+  function presetBlockHTML(title, hint, inner) {
+    return '<div class="preset-block">' +
+      '<div class="preset-head"><span>' + esc(title) + '</span><small>' + esc(hint) + '</small></div>' +
+      inner + '</div>';
+  }
+
   function stepContent(i) {
     const d = state.data;
 
@@ -269,7 +464,9 @@
           '<label class="field"><span class="flabel">这一年，是哪一年</span>' +
           '<input type="text" data-bind="year" inputmode="numeric" value="' + esc(d.year) + '" maxlength="4" placeholder="2026" autocomplete="off"></label>' +
           '<label class="field"><span class="flabel">封面语<i>可选</i></span>' +
-          '<textarea data-bind="motto" rows="2" maxlength="60" placeholder="一句话，给这一年定个调。">' + esc(d.motto) + '</textarea></label>'
+          '<textarea data-bind="motto" rows="2" maxlength="60" placeholder="一句话，给这一年定个调。">' + esc(d.motto) + '</textarea></label>' +
+          presetBlockHTML('不知道写什么？点一句直接用', '点一下填进封面语（会替换现在的内容）',
+            '<div class="preset-chips">' + PRESETS.motto.map((t, idx) => chipHTML('motto', idx, t, 'long')).join('') + '</div>')
       };
     }
 
@@ -282,11 +479,21 @@
         '</div></div>'
       ).join('');
 
+      let wordChips = '';
+      PRESETS.wordGroups.forEach((g) => {
+        wordChips += '<div class="preset-group-name">' + esc(g.name) + '</div><div class="preset-chips">' +
+          g.words.map((w) => {
+            const widx = PRESET_WORDS.indexOf(w);
+            const on = d.keywords.some((k) => (k.word || '').trim() === w) ? ' on' : '';
+            return chipHTML('kw', widx, w, on);
+          }).join('') + '</div>';
+      });
+
       return {
         kicker: '第 02 章 · 三个词',
         title: '选出三个词，概括你的 ' + esc(d.year || CURRENT_YEAR) + '。',
         intro: '名词、动词、形容词都行。词后面可以留一句注脚，告诉明年的自己为什么是它。',
-        body: rows
+        body: rows + presetBlockHTML('想不出来？点几个现成的词', '最多 3 个 · 再点一次取消', wordChips)
       };
     }
 
@@ -308,7 +515,9 @@
         intro: '不一定是成绩——熬夜的次数、跑过最远的一次、读完的书，都算。至少填一组「数字 + 它是什么」。',
         body: rows + (d.numbers.length < MAX_NUMBERS
           ? '<button type="button" class="add-row" data-act="num-add">＋ 再加一个数字</button>'
-          : '')
+          : '') +
+          presetBlockHTML('数字也没想好？挑一个', '点一下填好「它是什么 + 单位」，数字你自己写',
+            '<div class="preset-chips">' + PRESETS.numbers.map((n, idx) => chipHTML('number', idx, n.label, '', n.unit)).join('') + '</div>')
       };
     }
 
@@ -332,7 +541,11 @@
         intro: '按月份排。当时觉得平常，过几年再看，说不定就是这一年最好的部分。至少填一件。',
         body: rows + (d.highlights.length < MAX_HIGHLIGHTS
           ? '<button type="button" class="add-row" data-act="hl-add">＋ 再加一个瞬间</button>'
-          : '')
+          : '') +
+          presetBlockHTML('不知道写哪件？点一句现成的', '点一下填进空的高光标题（月份记得自己选）',
+            '<div class="preset-chips">' + PRESETS.moments.map((s, idx) => chipHTML('moment', idx, s, 'long')).join('') + '</div>') +
+          presetBlockHTML('描述也可以偷懒', '点一下填进第一条还没写描述的高光',
+            '<div class="preset-chips">' + PRESETS.momentNotes.map((s, idx) => chipHTML('momentNote', idx, s, 'long')).join('') + '</div>')
       };
     }
 
@@ -354,7 +567,9 @@
           ? '<button type="button" class="add-row" data-act="fav-add">＋ 再加一个最爱</button>'
           : '') + (d.favourites.length === 0
             ? '<p class="step-intro" style="margin-top:12px">还没有填，也可以直接跳过。</p>'
-            : '')
+            : '') +
+          presetBlockHTML('注脚不知道怎么写？点一句', '先给「名字」填上，再点注脚',
+            '<div class="preset-chips">' + PRESETS.favNotes.map((s, idx) => chipHTML('favNote', idx, s, 'long')).join('') + '</div>')
       };
     }
 
@@ -380,17 +595,30 @@
               ? '已有 ' + d.photos.length + ' 张 · 还能加 ' + (MAX_PHOTOS - d.photos.length) + ' 张'
               : '最多 3 张 · 只存在本机') + '</span>' +
           '</div>' +
-          (photos ? '<div class="photo-grid">' + photos + '</div>' : '')
+          (photos ? '<div class="photo-grid">' + photos + '</div>' : '') +
+          presetBlockHTML('图注也可以偷懒', '点一下，填进第一张还没写图注的照片',
+            '<div class="preset-chips">' + PRESETS.captions.map((s, idx) => chipHTML('caption', idx, s, 'long')).join('') + '</div>')
       };
     }
 
     const nextY = String(parseInt(d.year || CURRENT_YEAR, 10) + 1);
+    const letterGroups = [
+      ['开头', PRESETS.letterHeads, 0],
+      ['想对你说', PRESETS.letterBodies, PRESETS.letterHeads.length],
+      ['结尾', PRESETS.letterEnds, PRESETS.letterHeads.length + PRESETS.letterBodies.length]
+    ];
+    let letterChips = '';
+    letterGroups.forEach((g) => {
+      letterChips += '<div class="preset-group-name">' + esc(g[0]) + '</div><div class="preset-chips">' +
+        g[1].map((t, j) => chipHTML('letter', g[2] + j, t, 'long')).join('') + '</div>';
+    });
     return {
       kicker: '第 07 章 · 写给明年',
       title: '如果明年的你，只能收到一封信。',
       intro: '写几句话给他。不想写就空着，封底会替你说一句。',
       body:
-        '<label class="field"><textarea data-bind="letter" rows="9" maxlength="800" placeholder="写给 ' + esc(nextY) + ' 年的自己……">' + esc(d.letter) + '</textarea></label>'
+        '<label class="field"><textarea data-bind="letter" rows="9" maxlength="800" placeholder="写给 ' + esc(nextY) + ' 年的自己……">' + esc(d.letter) + '</textarea></label>' +
+        presetBlockHTML('写不出来？一句一句拼', '点一下接到信的最后 · 可以多点，也可以自己改', letterChips)
     };
   }
 
@@ -499,7 +727,110 @@
     if (list.length) list[list.length - 1].focus();
   }
 
+  function appendLetterLine(text) {
+    const d = state.data;
+    const cur = String(d.letter || '').replace(/\s+$/, '');
+    const next = (cur ? cur + '\n' : '') + text;
+    if (next.length > 800) return false;
+    d.letter = next;
+    return true;
+  }
+
+  function applyPreset(kind, i) {
+    const d = state.data;
+    let ok = false;
+    let note = '';
+    let needPreview = false;
+
+    if (kind === 'motto') {
+      const s = PRESETS.motto[i];
+      if (s) { d.motto = s.slice(0, 60); ok = true; note = '已填进封面语'; needPreview = true; }
+    } else if (kind === 'kw') {
+      const w = PRESET_WORDS[i];
+      if (w) {
+        const at = d.keywords.findIndex((k) => (k.word || '').trim() === w);
+        if (at >= 0) {
+          d.keywords[at].word = '';
+          ok = true; note = '已取消「' + w + '」'; needPreview = true;
+        } else {
+          const slot = d.keywords.findIndex((k) => !(k.word || '').trim());
+          if (slot >= 0) {
+            d.keywords[slot].word = w;
+            ok = true; note = '已填入关键词「' + w + '」'; needPreview = true;
+          } else {
+            note = '三个词已经满了，再点一下已选中的词可以取消';
+          }
+        }
+      }
+    } else if (kind === 'number') {
+      const p = PRESETS.numbers[i];
+      if (p) {
+        let slot = d.numbers.findIndex((n) => !(n.label || '').trim() && !(n.value || '').trim());
+        if (slot < 0) slot = d.numbers.findIndex((n) => !(n.label || '').trim());
+        if (slot < 0 && d.numbers.length < MAX_NUMBERS) { d.numbers.push(blankNum()); slot = d.numbers.length - 1; }
+        if (slot >= 0) {
+          d.numbers[slot].label = p.label;
+          if (!(d.numbers[slot].unit || '').trim()) d.numbers[slot].unit = p.unit;
+          ok = true; note = '已填：' + p.label + '（数字你来写）';
+        } else {
+          note = '数字已经 4 组了，先删掉一组再挑';
+        }
+      }
+    } else if (kind === 'moment') {
+      const s = PRESETS.moments[i];
+      if (s) {
+        let slot = d.highlights.findIndex((h) => !(h.title || '').trim());
+        if (slot < 0 && d.highlights.length < MAX_HIGHLIGHTS) { d.highlights.push(blankHl()); slot = d.highlights.length - 1; }
+        if (slot >= 0) { d.highlights[slot].title = s.slice(0, 40); ok = true; note = '已填进高光标题（月份记得选）'; }
+        else note = '高光已经 4 条了，先删一条吧';
+      }
+    } else if (kind === 'momentNote') {
+      const s = PRESETS.momentNotes[i];
+      if (s) {
+        const slot = d.highlights.findIndex((h) => (h.title || '').trim() && !(h.note || '').trim());
+        if (slot >= 0) { d.highlights[slot].note = s.slice(0, 120); ok = true; note = '已填进高光描述'; }
+        else note = '先给高光写个标题（或描述都写满了）';
+      }
+    } else if (kind === 'favNote') {
+      const s = PRESETS.favNotes[i];
+      if (s) {
+        const slot = d.favourites.findIndex((f) => (f.name || '').trim() && !(f.note || '').trim());
+        if (slot >= 0) { d.favourites[slot].note = s.slice(0, 44); ok = true; note = '已填进年度最爱注脚'; }
+        else note = '先给「年度最爱」填个名字，再点注脚';
+      }
+    } else if (kind === 'caption') {
+      const s = PRESETS.captions[i];
+      if (s) {
+        if (!d.photos.length) {
+          note = '先在上面「＋ 选照片」加张图';
+        } else {
+          const slot = d.photos.findIndex((p) => !(p.caption || '').trim());
+          if (slot >= 0) { d.photos[slot].caption = s.slice(0, 30); ok = true; note = '已填进图注'; }
+          else note = '照片都有图注了';
+        }
+      }
+    } else if (kind === 'letter') {
+      const s = PRESET_LETTER_LINES[i];
+      if (s) {
+        ok = appendLetterLine(s);
+        note = ok ? '已接到信的最后' : '信已经到 800 字了，写不下了';
+      }
+    }
+
+    if (ok) {
+      scheduleSave();
+      if (needPreview) renderPreview();
+      renderStep();
+    }
+    if (note) toast(note);
+  }
+
   function onStepClick(e) {
+    const pbtn = e.target.closest ? e.target.closest('button[data-preset]') : null;
+    if (pbtn) {
+      applyPreset(pbtn.getAttribute('data-preset'), parseInt(pbtn.getAttribute('data-i'), 10));
+      return;
+    }
     const btn = e.target.closest ? e.target.closest('button[data-act]') : null;
     if (!btn) return;
     const act = btn.getAttribute('data-act');

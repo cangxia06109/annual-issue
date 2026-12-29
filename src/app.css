@@ -496,6 +496,43 @@ select option{ font-family: var(--serif); color: var(--ink); background: #FFFDF8
 }
 .add-row:hover{ border-color: var(--ink); color: var(--ink); background: rgba(29, 26, 22, .03); }
 
+/* ---------------- 灵感选项（点一下直接填） ---------------- */
+.preset-block{
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.preset-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+.preset-head span{ font-size: 12px; letter-spacing: .06em; color: var(--accent); }
+.preset-head small{ font-size: 11px; color: var(--muted); line-height: 1.6; }
+.preset-chips{ display: flex; flex-wrap: wrap; gap: 6px; }
+.pchip{
+  border: 1px solid var(--line-strong);
+  background: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+  letter-spacing: .01em;
+  text-align: left;
+}
+.pchip:hover{ border-color: var(--ink); color: var(--ink); background: rgba(29, 26, 22, .04); }
+.pchip.on{ background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pchip i{ font-style: normal; font-size: 11px; color: var(--muted); margin-left: 3px; }
+.pchip.on i{ color: var(--paper); opacity: .7; }
+.pchip.long{ font-family: var(--serif); font-size: 13.5px; line-height: 1.65; border-radius: 2px; padding: 6px 12px; }
+.preset-group-name{ margin: 10px 0 5px; font-size: 11px; letter-spacing: .16em; color: var(--muted); }
+.preset-group-name:first-child{ margin-top: 0; }
+
 .photo-tools{
   display: flex;
   flex-wrap: wrap;
