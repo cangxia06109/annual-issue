@@ -24,9 +24,10 @@ USAGE = """年度特刊 · v1.2
 ================
 
 【怎么打开】
-双击「年度特刊.html」，用 Chrome 或 Edge 打开（越新越好）。
-不用安装、不用联网、不用登录；所有内容只存在你自己的浏览器里。
-文件约 10 MB —— 截图识别（OCR）用的组件和中英文模型都内嵌在里面，所以大。
+电脑：双击「年度特刊.html」，用 Chrome 或 Edge 打开（越新越好）。
+安卓手机：把「年度特刊-v1.2.apk」发到手机、点开安装（第一次要允许安装未知来源应用）。
+不用安装、不用联网、不用登录；所有内容只存在你自己的浏览器 / 手机里。
+网页文件约 10 MB —— 截图识别（OCR）用的组件和中英文模型都内嵌在里面，所以大。
 
 【七章问卷】
 01 封面     称呼、年份（必填）；封面语（可选）
@@ -53,6 +54,7 @@ USAGE = """年度特刊 · v1.2
 最后一章点右下「生成年度特刊 ✦」，往下滚着读：
   · 导出长图：1080 宽完整长图 PNG（发朋友圈 / 小红书）
   · 下载 HTML：单文件，发给朋友双击能看，带动效
+    （电脑上会进「下载」文件夹；安卓上存到手机的「下载/年度特刊/」）
   · 复制分享文案
   · 纸刊 / 夜航：两套主题随时切
   · ← 重新编辑：回问卷接着改（草稿还在）
@@ -83,11 +85,13 @@ SOURCE_FILES = [
     "调研-GitHub现成项目.md",
     "build.py",
     "make_release.py",
+    "build_apk.ps1",
     "requirements-dev.txt",
     ".gitignore",
+    ".nojekyll",
     "index.html",
 ]
-SOURCE_DIRS = ["src", "vendor", "tests"]
+SOURCE_DIRS = ["src", "vendor", "tests", "android"]
 
 
 def sha256(path):
@@ -116,6 +120,9 @@ def main():
     shot = ROOT / "screenshots" / "sample-paper-top.png"
     if shot.exists():
         shutil.copyfile(shot, stage / "样刊封面.png")
+    apk = ROOT / ("年度特刊-v%s.apk" % VERSION)
+    if apk.exists():
+        shutil.copyfile(apk, stage / apk.name)
 
     share_zip = OUT / (DIST + ".zip")
     with zipfile.ZipFile(share_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:

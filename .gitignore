@@ -3,6 +3,7 @@
 发布/
 __pycache__/
 *.pyc
+keystore/
 
 # 仓库里只留关键截图；其它测试截图会由 tests 重新生成
 screenshots/*

@@ -42,6 +42,16 @@
 
 4. 「先看一份样刊」会打开一份用虚构示例数据做好的成品（不写进草稿）。
 
+## Android 版（APK）
+
+- 文件：**年度特刊-v1.2.apk**（约 5.7 MB；minSdk 21 / target 34，包名 `com.cangxia.annualissue`，桌面图标红底「年」）
+- 安装：把 APK 发到安卓手机点开安装（第一次要允许「安装未知来源应用」）。
+- 界面和网页版同一份 index.html（WebView 壳在本机拦截 `https://appassets.local/index.html`，从 APK 的 assets 里读；页面不发起外部网络请求。manifest 声明 INTERNET 只是 WebView 加载拦截页所需）。
+- 导出长图 / 下载 HTML：存到手机的 **下载/年度特刊/**（Android 10+ 走 MediaStore，不需要存储权限）；Android 9 及以下落在应用专属目录。
+- 选照片 / 年报截图：走系统图片选择器，可多选。
+- 已知：只做了编译、签名校验和桌面 JS 桥 mock 测试，**没有真机 / 模拟器实测**（这台电脑没设备、没有 emulator 镜像）。WebView 得比较新（SIMD wasm、DecompressionStream、Blob Worker）。
+- 重新打 APK：`python build.py` → `powershell -ExecutionPolicy Bypass -File .\build_apk.ps1`。签名密钥在 `keystore/annual-issue.jks`（不进仓库，升级 APK 必须同一把）。
+
 ## 导入 B站 / 网易云 年度报告（v1.1 起；v1.2 已内嵌 OCR）
 
 **入口在哪**
@@ -105,6 +115,10 @@
 ├── index.html            ← 成品：单文件应用（约 10 MB：含内嵌的 OCR 组件与中英模型）
 ├── build.py              ← 把 src/ + vendor/ 全部内联成 index.html；无依赖，python build.py
 ├── make_release.py       ← 打包：生成 发布/年度特刊-v1.2.zip（分享）与 源码包.zip
+├── build_apk.ps1         ← 打 APK：aapt2 / javac / d8 / zipalign / apksigner，不用 Gradle
+├── android/              ← WebView 壳：MainActivity.java、Manifest、图标（gen_icons.py）
+├── keystore/             ← APK 签名密钥（不进仓库，别丢）
+├── 年度特刊-v1.2.apk      ← Android 成品
 ├── src/
 │   ├── shell.html        ← 应用外壳（落地页 / 编辑 / 报告 / 弹层）
 │   ├── app.css           ← 落地页 + 问卷 + 工具栏样式
@@ -146,6 +160,7 @@ python tests\mobile_export.py   # 手机视口下触发的长图导出
 python tests\import_flow.py     # 年报导入：B站/网易云文字 + 截图 OCR（内嵌）→ 提取 → 填入；全程 0 条 http 请求
 python tests\import_mobile_ocr.py  # 手机视口下的导入弹窗 + 内嵌 OCR
 python tests\stats_wrap.py      # 年度数字长数字（1197/599/9.4）在 390/600/800/1440 宽度下不折行
+python tests\android_bridge_mock.py  # 模拟 AndroidFile 桥：PNG / HTML 分块写入并回读校验
 ```
 
 各脚本会输出检查结果并把截图写进 `screenshots/`，导出件写进 `.tmp/`。

@@ -2831,7 +2831,60 @@ select option{ font-family: var(--serif); color: var(--ink); background: #FFFDF8
     return '年度特刊-' + d.year + (d.name ? '-' + safeFilePart(d.name) : '') + '.' + ext;
   }
 
+  /* Android WebView 里没有正常的下载：由壳子注入 window.AndroidFile 桥接保存 */
+  function hasAndroidSave() {
+    return !!(window.AndroidFile && window.AndroidFile.beginFile && window.AndroidFile.writeBase64 && window.AndroidFile.endFile);
+  }
+
+  function androidWriteBase64(filename, mime, base64) {
+    try {
+      const token = window.AndroidFile.beginFile(filename, mime);
+      if (!token) return '';
+      const CH = 196608; /* 4 的倍数，每段都能单独解码 */
+      for (let i = 0; i < base64.length; i += CH) {
+        if (!window.AndroidFile.writeBase64(token, base64.slice(i, i + CH))) {
+          try { window.AndroidFile.cancelFile(token); } catch (e2) { /* ignore */ }
+          return '';
+        }
+      }
+      return window.AndroidFile.endFile(token) || '';
+    } catch (e) {
+      console.warn('android save failed', e);
+      return '';
+    }
+  }
+
+  function androidSaveDataUrl(filename, dataUrl) {
+    const m = /^data:([^;,]+)?;base64,([\s\S]*)$/.exec(dataUrl);
+    if (!m) return '';
+    return androidWriteBase64(filename, m[1] || 'application/octet-stream', m[2]);
+  }
+
+  function androidSaveText(filename, mime, text) {
+    try {
+      const bytes = new TextEncoder().encode(text);
+      const token = window.AndroidFile.beginFile(filename, mime);
+      if (!token) return '';
+      const CH = 3 * 32768; /* 96KB → base64 128KB，4 的倍数 */
+      for (let i = 0; i < bytes.length; i += CH) {
+        const sub = bytes.subarray(i, Math.min(i + CH, bytes.length));
+        let bin = '';
+        for (let j = 0; j < sub.length; j++) bin += String.fromCharCode(sub[j]);
+        if (!window.AndroidFile.writeBase64(token, btoa(bin))) {
+          try { window.AndroidFile.cancelFile(token); } catch (e2) { /* ignore */ }
+          return '';
+        }
+      }
+      return window.AndroidFile.endFile(token) || '';
+    } catch (e) {
+      console.warn('android save failed', e);
+      return '';
+    }
+  }
+
+  /* 返回值：Android 上是保存位置（失败为空串）；浏览器上返回 null */
   function downloadDataUrl(dataUrl, filename) {
+    if (hasAndroidSave()) return androidSaveDataUrl(filename, dataUrl);
     const a = document.createElement('a');
     a.href = dataUrl;
     a.download = filename;
@@ -2839,6 +2892,7 @@ select option{ font-family: var(--serif); color: var(--ink); background: #FFFDF8
     document.body.appendChild(a);
     a.click();
     a.remove();
+    return null;
   }
 
   function exportPNG() {
@@ -2870,8 +2924,12 @@ select option{ font-family: var(--serif); color: var(--ink); background: #FFFDF8
           cacheBust: false,
           backgroundColor: null
         }).then((dataUrl) => {
-          downloadDataUrl(dataUrl, makeFilename('png'));
-          toast('长图已导出 · ' + w + ' × ' + h);
+          const where = downloadDataUrl(dataUrl, makeFilename('png'));
+          if (hasAndroidSave()) {
+            toast(where ? ('长图已导出 · 存到「' + where + '」') : '长图已导出，但保存失败：看看手机存储空间');
+          } else {
+            toast('长图已导出 · ' + w + ' × ' + h);
+          }
         }).catch((err) => {
           console.error(err);
           toast('长图生成失败：' + (err && err.message || err));
@@ -2920,6 +2978,11 @@ select option{ font-family: var(--serif); color: var(--ink); background: #FFFDF8
   function downloadHTML() {
     try {
       const html = buildStandaloneHTML();
+      if (hasAndroidSave()) {
+        const where = androidSaveText(makeFilename('html'), 'text/html', html);
+        toast(where ? ('单文件 HTML 已导出 · 存到「' + where + '」') : 'HTML 导出失败：保存不了，看看手机存储空间');
+        return;
+      }
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
